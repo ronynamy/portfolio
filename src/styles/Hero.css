@@ -1,0 +1,142 @@
+/* ── Hero ─────────────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background-color: #0d1f17;
+  padding: 0 10vw;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-top: 64px; /* account for fixed navbar */
+}
+
+.hero-text-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 660px;
+}
+
+/* Main greeting line */
+.hero-greeting {
+  font-family: 'NTR', sans-serif;
+  font-size: clamp(52px, 8vw, 80px);
+  color: #f0fff4;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.hero-name {
+  color: #64ffda;
+  font-weight: bold;
+}
+
+/* Blinking cursor */
+.hero-cursor {
+  color: #64ffda;
+  font-weight: 300;
+  display: inline-block;
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  from, to { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.hero-role {
+  font-family: 'NTR', sans-serif;
+  font-size: clamp(28px, 4vw, 48px);
+  color: #b2d8c0;
+  font-weight: 300;
+  margin: 0 0 16px;
+}
+
+.hero-desc {
+  font-family: 'NTR', sans-serif;
+  font-size: 18px;
+  color: #b2d8c0;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  max-width: 500px;
+}
+
+/* CTA buttons */
+.hero-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'NTR', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 32px;
+  border: 1px solid #64ffda;
+  border-radius: 4px;
+  color: #64ffda;
+  text-decoration: none;
+  background: transparent;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.hero-cta:hover {
+  background: rgba(100, 255, 218, 0.1);
+  transform: translateY(-3px);
+  color: #64ffda;
+  text-decoration: none;
+}
+
+.hero-cta--outline {
+  color: #b2d8c0;
+  border-color: #b2d8c0;
+}
+
+.hero-cta--outline:hover {
+  background: rgba(178, 216, 192, 0.1);
+  color: #b2d8c0;
+  transform: translateY(-3px);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  #hero {
+    padding: 0 6vw;
+  }
+
+  .hero-greeting {
+    font-size: clamp(40px, 10vw, 56px);
+  }
+
+  .hero-role {
+    font-size: clamp(22px, 6vw, 32px);
+  }
+
+  .hero-desc {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-greeting {
+    font-size: 38px;
+  }
+
+  .hero-role {
+    font-size: 22px;
+  }
+
+  .hero-cta {
+    font-size: 14px;
+    padding: 10px 24px;
+  }
+}

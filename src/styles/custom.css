@@ -1,0 +1,160 @@
+:root {
+  --accent: #52b788;
+  --accent-light: #74c69d;
+  --accent-dark: #40916c;
+  --bg: #0d1f17;
+  --surface: #122a1c;
+  --text-primary: #f0fff4;
+  --text-muted: #b2d8c0;
+  --nav-height: 64px;
+  --section-padding: 5rem 0;
+  --border-radius: 0.75rem;
+  --transition: 0.25s ease;
+}
+
+/* ── Base ─────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.7;
+}
+
+/* ── Accent utilities ─────────────────────────────── */
+.text-accent      { color: var(--accent) !important; }
+.bg-accent        { background-color: var(--accent) !important; }
+.border-accent    { border-color: var(--accent) !important; }
+
+.btn-accent {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn-accent:hover {
+  background-color: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #fff;
+}
+
+.btn-outline-accent {
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
+.btn-outline-accent:hover {
+  background-color: var(--accent);
+  color: #fff;
+}
+
+/* ── Navbar ───────────────────────────────────────── */
+.site-navbar {
+  height: var(--nav-height);
+  background-color: var(--bg);
+  box-shadow: 0 1px 0 rgba(0,0,0,.3);
+}
+.site-navbar .navbar-brand {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 1.25rem;
+}
+.site-navbar .nav-link {
+  color: var(--text-primary);
+  font-weight: 500;
+  transition: color var(--transition);
+}
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link.active {
+  color: var(--accent);
+}
+
+/* ── Sections ─────────────────────────────────────── */
+section {
+  padding: var(--section-padding);
+  scroll-margin-top: var(--nav-height);
+}
+section:nth-child(even) {
+  background-color: var(--surface);
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+.section-title::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin-top: 0.5rem;
+}
+
+/* Hero styles are in src/styles/Hero.css */
+
+/* ── Cards ────────────────────────────────────────── */
+.card {
+  border: none;
+  border-radius: var(--border-radius);
+  background-color: var(--surface);
+  box-shadow: 0 2px 12px rgba(0,0,0,.3);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+}
+.card-accent-top {
+  border-top: 4px solid var(--accent) !important;
+}
+
+/* ── Skills ───────────────────────────────────────── */
+.skill-badge {
+  background-color: rgba(82, 183, 136, 0.15);
+  color: var(--accent-light);
+  border: 1px solid rgba(82, 183, 136, 0.3);
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: inline-block;
+  cursor: default;
+  animation: badgeFloat 3s ease-in-out infinite;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skill-badge:hover {
+  animation-play-state: paused;
+  transform: scale(1.18);
+  background-color: rgba(82, 183, 136, 0.3);
+  box-shadow: 0 4px 16px rgba(82, 183, 136, 0.25);
+}
+
+@keyframes badgeFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+/* ── Contact ──────────────────────────────────────── */
+.contact-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+.contact-link:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 767px) {
+  .section-title { font-size: 1.6rem; }
+  .hero-title    { font-size: 2rem; }
+}
